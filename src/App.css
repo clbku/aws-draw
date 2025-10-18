@@ -1,0 +1,797 @@
+/* Reset và base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f8fafc;
+  color: #1e293b;
+  overflow: hidden;
+}
+
+/* Main App Container */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  background: #f8fafc;
+  position: relative;
+}
+
+.app-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.02) 0%,
+    rgba(30, 41, 59, 0.02) 100%
+  );
+  pointer-events: none;
+}
+
+/* Modern Header */
+.modern-header {
+  height: 80px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0 24px;
+  z-index: 1000;
+  position: relative;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo-icon {
+  font-size: 32px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.logo-text {
+  color: #1e293b;
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  color: #1e293b;
+}
+
+.app-subtitle {
+  font-size: 12px;
+  margin: 2px 0 0 0;
+  color: #64748b;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.status-indicators {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: all 0.3s ease;
+}
+
+.status-dot.active {
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.3);
+  animation: pulse 2s infinite;
+}
+
+.status-text {
+  font-weight: 500;
+}
+
+.node-counter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f1f5f9;
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+.counter-icon {
+  font-size: 14px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* Header Buttons */
+.header-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 6px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.header-btn.primary {
+  background: #3b82f6;
+  color: white;
+  border: 1px solid #3b82f6;
+}
+
+.header-btn.primary:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.header-btn.secondary {
+  background: white;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+}
+
+.header-btn.secondary:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+}
+
+.btn-icon {
+  font-size: 14px;
+}
+
+/* Main Content */
+.main-content {
+  display: flex;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* Modern Sidebar */
+.modern-sidebar {
+  width: 320px;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.sidebar-header {
+  margin-bottom: 24px;
+}
+
+.sidebar-title {
+  color: #1e293b;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.title-icon {
+  font-size: 20px;
+}
+
+.sidebar-subtitle {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Components Grid */
+.components-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.component-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  cursor: grab;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.component-card:active {
+  cursor: grabbing;
+  transform: rotate(5deg) scale(0.95);
+}
+
+.component-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #f8fafc;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.component-card:hover::before {
+  opacity: 1;
+}
+
+.component-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+  border-color: #3b82f6;
+}
+
+.component-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.component-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.component-name {
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+}
+
+.component-desc {
+  color: #64748b;
+  font-size: 11px;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Canvas Container */
+.canvas-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.canvas-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.canvas-title {
+  color: #1e293b;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.canvas-icon {
+  font-size: 18px;
+}
+
+.canvas-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.canvas-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #f8fafc;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.canvas-btn:hover {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+}
+
+/* Modern Workspace */
+.modern-workspace {
+  flex: 1;
+  position: relative;
+  background: #ffffff;
+  border: 2px dashed #cbd5e1;
+  border-radius: 8px;
+  margin: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.modern-workspace.drag-over {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1),
+    inset 0 0 50px rgba(59, 130, 246, 0.02);
+  transform: scale(1.01);
+}
+
+.modern-react-flow {
+  width: 100%;
+  height: 100%;
+}
+
+.modern-react-flow .react-flow__viewport {
+  background: transparent;
+}
+
+.modern-react-flow .react-flow__edge {
+  stroke-width: 2;
+  stroke: #64748b;
+}
+
+.modern-react-flow .react-flow__edge.selected {
+  stroke: #3b82f6;
+  stroke-width: 3;
+}
+
+.modern-react-flow .react-flow__connection-line {
+  stroke: #3b82f6;
+  stroke-width: 2;
+}
+
+.modern-react-flow .react-flow__controls {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.modern-react-flow .react-flow__controls button {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.modern-react-flow .react-flow__controls button:hover {
+  background: #f8fafc;
+  color: #3b82f6;
+  transform: scale(1.05);
+}
+
+/* Drop Indicator */
+.drop-indicator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #3b82f6;
+  pointer-events: none;
+  animation: bounce 0.6s ease-in-out infinite alternate;
+}
+
+.drop-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.drop-text {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  color: #64748b;
+}
+
+/* Test View Styles */
+.test-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.test-content {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* Animations */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes bounce {
+  0% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  100% {
+    transform: translate(-50%, -50%) translateY(-10px);
+  }
+}
+
+@keyframes nodeAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .modern-sidebar {
+    width: 280px;
+  }
+
+  .header-content {
+    padding: 0 16px;
+  }
+
+  .app-title {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .modern-sidebar {
+    width: 240px;
+  }
+
+  .header-controls {
+    gap: 12px;
+  }
+
+  .status-indicators {
+    display: none;
+  }
+
+  .component-card {
+    padding: 12px;
+  }
+
+  .canvas-header {
+    padding: 16px;
+  }
+}
+
+/* Scrollbar Styling */
+.modern-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modern-sidebar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.modern-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.modern-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* ReactFlow Handle Styles - Custom bar style handles */
+.react-flow__handle {
+  background: #64748b;
+  border: 1px solid #ffffff;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+  z-index: 100;
+}
+
+/* Hover effects for handles */
+.react-flow__handle:hover {
+  background: #3b82f6;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.4);
+  transform: scale(1.1);
+}
+
+/* Connecting state for handles */
+.react-flow__handle.connecting {
+  background: #10b981;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+  transform: scale(1.2);
+}
+
+/* Ensure nodes have consistent sizing */
+.react-flow__node {
+  width: auto !important;
+  height: auto !important;
+}
+
+/* .react-flow__node.react-flow__node-custom { */
+/*   width: 140px !important; */
+/*   height: 48px !important; */
+/* } */
+
+/* Node Animation Keyframes */
+@keyframes nodeAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Selection styles */
+::selection {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+::-moz-selection {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.modern-react-flow .react-flow__node-custom {
+  padding: 0 !important;
+}
+
+/* NodeResizer Styles */
+.react-flow__resize-control {
+  background: #3b82f6;
+  border: 1px solid #ffffff;
+  border-radius: 2px;
+  width: 8px;
+  height: 8px;
+  transition: all 0.2s ease;
+}
+
+.react-flow__resize-control:hover {
+  background: #2563eb;
+  transform: scale(1.2);
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.4);
+}
+
+.react-flow__resize-control.left,
+.react-flow__resize-control.right {
+  cursor: ew-resize;
+}
+
+.react-flow__resize-control.top,
+.react-flow__resize-control.bottom {
+  cursor: ns-resize;
+}
+
+.react-flow__resize-control.top-left,
+.react-flow__resize-control.bottom-right {
+  cursor: nw-resize;
+}
+
+.react-flow__resize-control.top-right,
+.react-flow__resize-control.bottom-left {
+  cursor: ne-resize;
+}
+
+.react-flow__resize-control-line {
+  border-color: #3b82f6;
+  border-width: 1px;
+}
+
+/* Selected node styles */
+.react-flow__node.selected {
+  outline: none;
+}
+
+/* Resize indicator */
+.node-resizing {
+  transition: none !important;
+}
+
+.node-resizing * {
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Custom resize handles */
+.resize-handle {
+  transition: all 0.2s ease;
+  pointer-events: auto !important;
+  user-select: none;
+}
+
+.resize-handle:hover {
+  background: #2563eb !important;
+  transform: scale(1.2);
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.4);
+}
+
+.resize-handle:active {
+  transform: scale(0.9);
+}
+
+/* Resize cursors */
+.resize-handle-nw {
+  cursor: nw-resize;
+}
+.resize-handle-ne {
+  cursor: ne-resize;
+}
+.resize-handle-sw {
+  cursor: sw-resize;
+}
+.resize-handle-se {
+  cursor: se-resize;
+}
+.resize-handle-n {
+  cursor: n-resize;
+}
+.resize-handle-s {
+  cursor: s-resize;
+}
+.resize-handle-w {
+  cursor: w-resize;
+}
+.resize-handle-e {
+  cursor: e-resize;
+}
+
+/* Custom Pointer Event Resize Styles cho CustomNode */
+.custom-node {
+  position: relative !important;
+}
+
+/* Custom styles cho khi đang resize */
+.custom-node.node-resizing {
+  transition: none !important;
+  user-select: none !important;
+}
+
+.custom-node.node-resizing * {
+  user-select: none !important;
+  pointer-events: none !important;
+}
+
+/* Resize handles với pointer events support */
+.custom-node .resize-handle {
+  position: absolute !important;
+  z-index: 9999 !important;
+  background: #3b82f6 !important;
+  border: 1px solid #ffffff !important;
+  border-radius: 2px !important;
+  transition: all 0.2s ease !important;
+  touch-action: none !important; /* Ngăn scroll khi touch trên mobile */
+}
+
+.custom-node .resize-handle:hover {
+  background: #2563eb !important;
+  transform: scale(1.1) !important;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.4) !important;
+}
+
+.custom-node .resize-handle:active {
+  background: #1d4ed8 !important;
+  transform: scale(0.95) !important;
+}
+
+/* Specific cursor styles cho từng direction */
+.resize-handle-nw {
+  cursor: nw-resize !important;
+}
+.resize-handle-ne {
+  cursor: ne-resize !important;
+}
+.resize-handle-sw {
+  cursor: sw-resize !important;
+}
+.resize-handle-se {
+  cursor: se-resize !important;
+}
+.resize-handle-n {
+  cursor: n-resize !important;
+}
+.resize-handle-s {
+  cursor: s-resize !important;
+}
+.resize-handle-w {
+  cursor: w-resize !important;
+}
+.resize-handle-e {
+  cursor: e-resize !important;
+}
+
+/* Ensure handles don't interfere with ReactFlow */
+.custom-node .resize-handle {
+  pointer-events: auto !important;
+}
+
+/* Better mobile support */
+@media (hover: none) and (pointer: coarse) {
+  .custom-node .resize-handle {
+    width: 12px !important;
+    height: 12px !important;
+    opacity: 0.8 !important;
+  }
+
+  .custom-node .resize-handle-n,
+  .custom-node .resize-handle-s {
+    height: 12px !important;
+  }
+
+  .custom-node .resize-handle-w,
+  .custom-node .resize-handle-e {
+    width: 12px !important;
+  }
+}

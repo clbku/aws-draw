@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag & Drop Browser Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            height: 80vh;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .draggable-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+            cursor: grab;
+            user-select: none;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .draggable-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .draggable-item:active {
+            cursor: grabbing;
+            transform: scale(0.95);
+        }
+
+        .drop-zone {
+            border: 3px dashed #ccc;
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            color: #666;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .drop-zone.drag-over {
+            border-color: #4CAF50;
+            background-color: #e8f5e8;
+            color: #2e7d32;
+            transform: scale(1.02);
+        }
+
+        .dropped-item {
+            position: absolute;
+            padding: 10px 15px;
+            background: white;
+            border: 2px solid #4CAF50;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: move;
+            font-weight: bold;
+            animation: dropAnimation 0.5s ease-out;
+        }
+
+        @keyframes dropAnimation {
+            0% {
+                transform: scale(0) rotate(180deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .log-panel {
+            background: #1e1e1e;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            padding: 15px;
+            border-radius: 8px;
+            height: 200px;
+            overflow-y: auto;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .status-bar {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #c0392b;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        .feature-check {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .check-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            padding: 5px;
+        }
+
+        .supported { color: #27ae60; }
+        .not-supported { color: #e74c3c; }
+    </style>
+</head>
+<body>
+    <div class="status-bar">
+        <div>
+            🧪 <strong>Drag & Drop Browser Test</strong> - Kiểm tra tính năng kéo thả
+        </div>
+        <div id="status">⚪ Sẵn sàng</div>
+    </div>
+
+    <div class="feature-check">
+        <h3>🔍 Kiểm tra hỗ trợ trình duyệt:</h3>
+        <div class="check-item">
+            <span>Drag & Drop API:</span>
+            <span id="dragdrop-support">Đang kiểm tra...</span>
+        </div>
+        <div class="check-item">
+            <span>File API:</span>
+            <span id="file-support">Đang kiểm tra...</span>
+        </div>
+        <div class="check-item">
+            <span>DataTransfer:</span>
+            <span id="datatransfer-support">Đang kiểm tra...</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="panel">
+            <h2>📦 Các thành phần kéo thả</h2>
+            <div class="draggable-item" draggable="true" data-type="component-1">
+                🔧 Component A
+            </div>
+            <div class="draggable-item" draggable="true" data-type="component-2">
+                ⚙️ Component B
+            </div>
+            <div class="draggable-item" draggable="true" data-type="component-3">
+                🎯 Component C
+            </div>
+            <div class="draggable-item" draggable="true" data-type="component-4">
+                🚀 Component D
+            </div>
+
+            <div style="margin-top: 30px;">
+                <h3>📄 Thả file vào đây:</h3>
+                <div id="file-drop-zone" class="drop-zone" style="min-height: 150px;">
+                    Kéo file từ máy tính vào đây để test
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                <h2>🎯 Vùng thả</h2>
+                <button class="btn" onclick="clearDropZone()">🗑️ Xóa tất cả</button>
+            </div>
+            
+            <div id="drop-zone" class="drop-zone">
+                Kéo các thành phần vào đây để kiểm tra chức năng
+            </div>
+
+            <div style="margin-top: 20px;">
+                <h3>📋 Log sự kiện:</h3>
+                <div id="log" class="log-panel"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Kiểm tra hỗ trợ trình duyệt
+        function checkBrowserSupport() {
+            const dragSupport = 'draggable' in document.createElement('div');
+            const fileSupport = window.File && window.FileReader && window.FileList && window.Blob;
+            const dataTransferSupport = window.DataTransfer;
+
+            document.getElementById('dragdrop-support').innerHTML = 
+                dragSupport ? '<span class="supported">✅ Hỗ trợ</span>' : '<span class="not-supported">❌ Không hỗ trợ</span>';
+            
+            document.getElementById('file-support').innerHTML = 
+                fileSupport ? '<span class="supported">✅ Hỗ trợ</span>' : '<span class="not-supported">❌ Không hỗ trợ</span>';
+            
+            document.getElementById('datatransfer-support').innerHTML = 
+                dataTransferSupport ? '<span class="supported">✅ Hỗ trợ</span>' : '<span class="not-supported">❌ Không hỗ trợ</span>';
+        }
+
+        let droppedCount = 0;
+        
+        function updateStatus(message) {
+            document.getElementById('status').textContent = message;
+        }
+
+        function addLog(message) {
+            const log = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            log.innerHTML = `[${timestamp}] ${message}<br>` + log.innerHTML;
+            
+            // Giới hạn số dòng log
+            const lines = log.innerHTML.split('<br>');
+            if (lines.length > 50) {
+                log.innerHTML = lines.slice(0, 50).join('<br>');
+            }
+        }
+
+        // Xử lý drag & drop cho components
+        const draggableItems = document.querySelectorAll('.draggable-item');
+        const dropZone = document.getElementById('drop-zone');
+        const fileDropZone = document.getElementById('file-drop-zone');
+
+        draggableItems.forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                const type = e.target.dataset.type;
+                e.dataTransfer.setData('text/plain', type);
+                e.dataTransfer.effectAllowed = 'copy';
+                
+                updateStatus('🟡 Đang kéo: ' + e.target.textContent.trim());
+                addLog('🚀 Bắt đầu kéo: ' + e.target.textContent.trim());
+                
+                // Thêm hiệu ứng visual
+                e.target.style.opacity = '0.5';
+            });
+
+            item.addEventListener('dragend', (e) => {
+                e.target.style.opacity = '1';
+                updateStatus('⚪ Sẵn sàng');
+                addLog('🏁 Kết thúc kéo');
+            });
+        });
+
+        // Xử lý drop zone cho components
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-over');
+            updateStatus('🟢 Sẵn sàng thả');
+        });
+
+        dropZone.addEventListener('dragleave', (e) => {
+            if (!dropZone.contains(e.relatedTarget)) {
+                dropZone.classList.remove('drag-over');
+                updateStatus('🟡 Rời khỏi vùng thả');
+            }
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-over');
+            
+            const componentType = e.dataTransfer.getData('text/plain');
+            if (componentType) {
+                // Tính toán vị trí thả
+                const rect = dropZone.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                // Tạo element mới
+                const droppedItem = document.createElement('div');
+                droppedItem.className = 'dropped-item';
+                droppedItem.textContent = componentType;
+                droppedItem.style.left = (x - 50) + 'px';
+                droppedItem.style.top = (y - 20) + 'px';
+                
+                // Thêm vào drop zone
+                dropZone.appendChild(droppedItem);
+                droppedCount++;
+                
+                updateStatus('✅ Đã thả thành công');
+                addLog(`✅ Thả thành công "${componentType}" tại (${Math.round(x)}, ${Math.round(y)})`);
+                
+                // Thêm khả năng di chuyển item đã thả
+                makeDraggable(droppedItem);
+            }
+        });
+
+        // Xử lý file drop
+        fileDropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileDropZone.classList.add('drag-over');
+        });
+
+        fileDropZone.addEventListener('dragleave', (e) => {
+            if (!fileDropZone.contains(e.relatedTarget)) {
+                fileDropZone.classList.remove('drag-over');
+            }
+        });
+
+        fileDropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileDropZone.classList.remove('drag-over');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                addLog(`📁 Đã thả ${files.length} file(s):`);
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    addLog(`  - ${file.name} (${(file.size/1024).toFixed(2)}KB, ${file.type || 'unknown'})`);
+                }
+                
+                // Hiển thị thông tin file trong drop zone
+                fileDropZone.innerHTML = `
+                    <div style="color: #27ae60;">
+                        ✅ Đã nhận ${files.length} file(s)<br>
+                        <small>Xem chi tiết trong log</small>
+                    </div>
+                `;
+                
+                setTimeout(() => {
+                    fileDropZone.innerHTML = 'Kéo file từ máy tính vào đây để test';
+                }, 3000);
+            }
+        });
+
+        function makeDraggable(element) {
+            let isDragging = false;
+            let startX, startY, initialX, initialY;
+
+            element.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                startX = e.clientX;
+                startY = e.clientY;
+                initialX = element.offsetLeft;
+                initialY = element.offsetTop;
+                element.style.cursor = 'grabbing';
+                addLog('🎯 Bắt đầu di chuyển item đã thả');
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                
+                const deltaX = e.clientX - startX;
+                const deltaY = e.clientY - startY;
+                
+                element.style.left = (initialX + deltaX) + 'px';
+                element.style.top = (initialY + deltaY) + 'px';
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (isDragging) {
+                    isDragging = false;
+                    element.style.cursor = 'move';
+                    addLog('🎯 Kết thúc di chuyển item');
+                }
+            });
+
+            // Double click để xóa
+            element.addEventListener('dblclick', () => {
+                element.remove();
+                droppedCount--;
+                addLog('🗑️ Đã xóa một item');
+            });
+        }
+
+        function clearDropZone() {
+            const droppedItems = dropZone.querySelectorAll('.dropped-item');
+            droppedItems.forEach(item => item.remove());
+            droppedCount = 0;
+            addLog('🧹 Đã xóa tất cả items');
+            updateStatus('⚪ Sẵn sàng');
+        }
+
+        // Khởi tạo
+        checkBrowserSupport();
+        addLog('🚀 Drag & Drop Test đã khởi động');
+        addLog('💡 Hướng dẫn:');
+        addLog('  - Kéo components vào drop zone');
+        addLog('  - Kéo files từ máy tính vào file drop zone');
+        addLog('  - Double-click item đã thả để xóa');
+        addLog('  - Di chuyển items đã thả bằng cách kéo');
+    </script>
+</body>
+</html>

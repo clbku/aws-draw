@@ -1,0 +1,285 @@
+import { useState, useCallback, useRef } from 'react';
+import { ReactFlow, applyNodeChanges, applyEdgeChanges, addEdge, useReactFlow, ReactFlowProvider } from '@xyflow/react';
+import '@xyflow/react/dist/style.css';
+import DragDropTest from './DragDropTest';
+ 
+const initialNodes = [
+  { id: 'n1', position: { x: 0, y: 0 }, data: { label: 'Node 1' } },
+  { id: 'n2', position: { x: 0, y: 100 }, data: { label: 'Node 2' } },
+];
+const initialEdges = [{ id: 'n1-n2', source: 'n1', target: 'n2' }];
+
+function MainWorkspace() {
+  const [nodes, setNodes] = useState(initialNodes);
+  const [edges, setEdges] = useState(initialEdges);
+  const [isDragOver, setIsDragOver] = useState(false);
+  const workspaceRef = useRef(null);
+  const { screenToFlowPosition } = useReactFlow();
+ 
+  const onNodesChange = useCallback(
+    (changes: any) => setNodes((nodesSnapshot) => applyNodeChanges(changes, nodesSnapshot)),
+    [],
+  );
+  const onEdgesChange = useCallback(
+    (changes: any) => setEdges((edgesSnapshot) => applyEdgeChanges(changes, edgesSnapshot)),
+    [],
+  );
+  const onConnect = useCallback(
+    (params: any) => setEdges((edgesSnapshot) => addEdge(params, edgesSnapshot)),
+    [],
+  );
+ 
+  return (
+      <div style={{ display: 'flex', width: '100vw', height: '100vh', flexDirection: 'column' }}>
+        {/* Debug Panel */}
+        <div style={{ 
+          height: '60px', 
+          backgroundColor: '#2d3748', 
+          color: 'white', 
+          padding: '10px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between'
+        }}>
+          <div>
+            <strong>🔍 Drag & Drop Test Panel</strong>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+            <button
+              onClick={() => setShowTestView(!showTestView)}
+              style={{
+                padding: '8px 16px',
+                backgroundColor: showTestView ? '#28a745' : '#007acc',
+                color: 'white',
+                border: 'none',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                fontWeight: 'bold'
+              }}
+            >
+              {showTestView ? '📊 Main View' : '🧪 Test View'}
+            </button>
+            <span>Status: {isDragOver ? '🟢 Dragging Over Workspace' : '⚪ Ready'} |</span> 
+            <span>Nodes: {nodes.length} |</span>
+            <button 
+              onClick={() => {
+                setNodes(initialNodes);
+                console.log('🔄 Reset nodes to initial state');
+              }}
+              style={{
+                marginLeft: '10px',
+                padding: '5px 10px',
+                backgroundColor: '#4299e1',
+                color: 'white',
+                border: 'none',
+                borderRadius: '4px',
+                cursor: 'pointer'
+              }}
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+  const onNodesChange = useCallback(
+    (changes: any) => setNodes((nodesSnapshot) => applyNodeChanges(changes, nodesSnapshot)),
+    [],
+  );
+  const onEdgesChange = useCallback(
+    (changes: any) => setEdges((edgesSnapshot) => applyEdgeChanges(changes, edgesSnapshot)),
+    [],
+  );
+  const onConnect = useCallback(
+    (params: any) => setEdges((edgesSnapshot) => addEdge(params, edgesSnapshot)),
+    [],
+  );
+
+  return (
+    <div style={{ display: 'flex', flex: 1 }}>
+      {/* Components Panel */}
+      <div style={{ width: '20%', backgroundColor: '#f0f0f0', padding: '10px', boxSizing: 'border-box' }}>
+        <h3>Components</h3>
+        <ul style={{ listStyleType: 'none', padding: 0 }}>
+          <li 
+            draggable={true}
+            style={{ 
+              padding: '10px', 
+              border: '2px solid #007acc', 
+              borderRadius: '8px',
+              marginBottom: '10px', 
+              cursor: 'grab',
+              backgroundColor: '#e6f3ff',
+              textAlign: 'center',
+              fontWeight: 'bold'
+            }}
+            onDragStart={(e) => {
+              console.log('🚀 Main View: Drag start AWS Lambda');
+              if (e.dataTransfer) {
+                (e.dataTransfer as any).setData('application/widget', 'AWS Lambda');
+                (e.dataTransfer as any).effectAllowed = 'copy';
+              }
+            }}
+          >
+            🔧 AWS Lambda
+          </li>
+          <li 
+            draggable={true}
+            style={{ 
+              padding: '10px', 
+              border: '2px solid #ff9900', 
+              borderRadius: '8px',
+              marginBottom: '10px', 
+              cursor: 'grab',
+              backgroundColor: '#fff3e6',
+              textAlign: 'center',
+              fontWeight: 'bold'
+            }}
+            onDragStart={(e) => {
+              console.log('🚀 Main View: Drag start S3 Bucket');
+              if (e.dataTransfer) {
+                (e.dataTransfer as any).setData('application/widget', 'S3 Bucket');
+                (e.dataTransfer as any).effectAllowed = 'copy';
+              }
+            }}
+          >
+            🪣 S3 Bucket
+          </li>
+          <li 
+            draggable={true}
+            style={{ 
+              padding: '10px', 
+              border: '2px solid #232f3e', 
+              borderRadius: '8px',
+              marginBottom: '10px', 
+              cursor: 'grab',
+              backgroundColor: '#f0f0f0',
+              textAlign: 'center',
+              fontWeight: 'bold'
+            }}
+            onDragStart={(e) => {
+              console.log('🚀 Main View: Drag start API Gateway');
+              if (e.dataTransfer) {
+                (e.dataTransfer as any).setData('application/widget', 'API Gateway');
+                (e.dataTransfer as any).effectAllowed = 'copy';
+              }
+            }}
+          >
+            🌐 API Gateway
+          </li>
+        </ul>
+      </div>
+
+      {/* Workspace */}
+      <div
+        ref={workspaceRef}
+        style={{ 
+          flex: 1, 
+          border: isDragOver ? '3px dashed #007acc' : '1px solid #ccc', 
+          position: 'relative',
+          backgroundColor: isDragOver ? '#f0f8ff' : 'white'
+        }}
+        onDrop={(event) => {
+          event.preventDefault();
+          setIsDragOver(false);
+          
+          const widgetType = (event.dataTransfer as any)?.getData('application/widget');
+          console.log('🎯 Drop detected:', widgetType);
+          
+          if (widgetType) {
+            // Chuyển đổi tọa độ screen thành tọa độ ReactFlow
+            const position = screenToFlowPosition({
+              x: event.clientX,
+              y: event.clientY,
+            });
+            
+            console.log('📍 Screen position:', { x: event.clientX, y: event.clientY });
+            console.log('📍 Flow position:', position);
+            
+            const newNode = {
+              id: `node_${Date.now()}`,
+              position: {
+                x: position.x - 60, // Offset để center node
+                y: position.y - 20
+              },
+              data: { label: widgetType },
+              style: {
+                border: '2px solid #007acc',
+                borderRadius: '8px',
+                padding: '10px',
+                backgroundColor: '#fff'
+              }
+            };
+            
+            console.log('✅ Adding new node:', newNode);
+            setNodes((prev: any) => [...prev, newNode]);
+          }
+        }}
+        onDragOver={(event) => {
+          event.preventDefault();
+          setIsDragOver(true);
+        }}
+        onDragLeave={(event) => {
+          // Only set dragOver to false if we're leaving the workspace entirely
+          if (!(event.currentTarget as any).contains(event.relatedTarget)) {
+            setIsDragOver(false);
+          }
+        }}
+      >
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          onNodesChange={onNodesChange}
+          onEdgesChange={onEdgesChange}
+          onConnect={onConnect}
+          fitView
+        />
+      </div>
+    </div>
+  );
+}
+
+export default function App() {
+  const [showTestView, setShowTestView] = useState(false);
+
+  return (
+    <div style={{ display: 'flex', width: '100vw', height: '100vh', flexDirection: 'column' }}>
+      {/* Debug Panel */}
+      <div style={{ 
+        height: '60px', 
+        backgroundColor: '#2d3748', 
+        color: 'white', 
+        padding: '10px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between'
+      }}>
+        <div>
+          <strong>🔍 Drag & Drop Test Panel</strong>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+          <button
+            onClick={() => setShowTestView(!showTestView)}
+            style={{
+              padding: '8px 16px',
+              backgroundColor: showTestView ? '#28a745' : '#007acc',
+              color: 'white',
+              border: 'none',
+              borderRadius: '6px',
+              cursor: 'pointer',
+              fontWeight: 'bold'
+            }}
+          >
+            {showTestView ? '📊 Main View' : '🧪 Test View'}
+          </button>
+        </div>
+      </div>
+      
+      {showTestView ? (
+        <DragDropTest />
+      ) : (
+        <ReactFlowProvider>
+          <MainWorkspace />
+        </ReactFlowProvider>
+      )}
+    </div>
+  );
+}
